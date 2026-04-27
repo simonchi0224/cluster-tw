@@ -17,9 +17,32 @@ document.addEventListener('click', e => {
   }
 });
 
-// Show loading state on submit (Formspree handles the actual POST)
-document.getElementById('inquiry-form').addEventListener('submit', e => {
-  const btn = e.target.querySelector('button[type="submit"]');
+// Submit form via fetch, stay on page
+document.getElementById('inquiry-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button[type="submit"]');
   btn.textContent = '送出中…';
   btn.disabled = true;
+
+  try {
+    const res = await fetch('https://formspree.io/f/mlgakowq', {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (res.ok) {
+      form.reset();
+      btn.style.display = 'none';
+      form.querySelector('.c-form-note').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    } else {
+      btn.textContent = '送出失敗，請直接 Email 聯絡我們';
+      btn.disabled = false;
+    }
+  } catch {
+    btn.textContent = '送出失敗，請直接 Email 聯絡我們';
+    btn.disabled = false;
+  }
 });
