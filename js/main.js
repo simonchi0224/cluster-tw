@@ -17,11 +17,9 @@ document.addEventListener('click', e => {
   }
 });
 
-// Inquiry form — placeholder handler (wire to backend/Formspree later)
+// Show loading state on submit (Formspree handles the actual POST)
 document.getElementById('inquiry-form').addEventListener('submit', e => {
-  e.preventDefault();
   const btn = e.target.querySelector('button[type="submit"]');
-  btn.textContent = '已送出，我們會盡快回覆！';
+  btn.textContent = '送出中…';
   btn.disabled = true;
-  btn.style.background = '#2e2e2e';
 });
